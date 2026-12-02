@@ -95,15 +95,17 @@ export const AppProvider = ({ children }) => {
   }, [colorTheme, customBgColor]);
 
   useEffect(() => {
-    // Validate or fetch initial user
+    if (!token) {
+      setUser(null);
+      return;
+    }
+
     authAPI.me()
       .then(res => setUser(res.data))
       .catch(() => {
         setUser(null);
-        if (token) {
-          localStorage.removeItem('token');
-          setToken('');
-        }
+        localStorage.removeItem('token');
+        setToken('');
       });
   }, [token]);
 

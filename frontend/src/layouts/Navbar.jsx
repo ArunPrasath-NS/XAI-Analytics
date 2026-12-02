@@ -171,11 +171,11 @@ export default function Navbar() {
             </div>
             <div className="hidden md:block text-left text-xs">
               <p className="font-semibold leading-tight text-slate-800 dark:text-white flex items-center gap-1">
-                {user?.full_name || user?.username || 'Analyst'}
+                {user?.full_name || user?.username || 'Sign in'}
                 <ChevronDown className="w-3 h-3 opacity-60" />
               </p>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                {user?.username ? `@${user.username}` : 'Demo Workspace'}
+                {user?.username ? `@${user.username}` : 'Not signed in'}
               </p>
             </div>
           </button>
@@ -193,14 +193,14 @@ export default function Navbar() {
               {/* Profile Card */}
               <div className="p-3 border-b border-slate-200 dark:border-white/10 mb-1">
                 <p className="font-bold text-xs text-slate-900 dark:text-white leading-tight">
-                  {user?.full_name || user?.username || 'Lead Data Scientist'}
+                  {user?.full_name || user?.username || 'Guest'}
                 </p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                  {user?.email || 'analyst@enterprise.ai'}
+                  {user?.email || 'Not signed in'}
                 </p>
                 <div className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[10px] font-bold uppercase tracking-wider">
                   <ShieldCheck className="w-3 h-3 text-blue-500" />
-                  Senior Data Scientist
+                  {user ? 'Signed in' : 'Guest'}
                 </div>
               </div>
 
