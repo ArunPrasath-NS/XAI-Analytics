@@ -99,8 +99,11 @@ export const AppProvider = ({ children }) => {
     authAPI.me()
       .then(res => setUser(res.data))
       .catch(() => {
-        // Fallback demo user
-        setUser({ username: 'demo_analyst', full_name: 'Lead Data Scientist', email: 'analyst@enterprise.ai' });
+        setUser(null);
+        if (token) {
+          localStorage.removeItem('token');
+          setToken('');
+        }
       });
   }, [token]);
 

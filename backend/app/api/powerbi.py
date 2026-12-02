@@ -1,17 +1,19 @@
 import os
 import json
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Dict, Any, List, Optional
+from urllib.parse import urlencode
 from pydantic import BaseModel
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
 from backend.app.core.database import get_db, engine
 from backend.app.core.config import settings
-from backend.app.api.auth import get_current_user
+from backend.app.core.security import create_access_token, decode_access_token
+from backend.app.api.auth import get_current_user, oauth2_scheme
 from backend.app.models.models import (
     Dataset, TrainedModel, MLExperiment, Prediction, XAIExplanation, User, PowerBIFeatureImportance
 )
@@ -23,11 +25,47 @@ router = APIRouter(prefix="/powerbi", tags=["Power BI Integration"])
 # In-memory user embed configuration store (per user)
 _user_embed_configs: Dict[int, Dict[str, Any]] = {}
 
+def get_dataset_feed_user(
+    dataset_id: int,
+    access_token: Optional[str] = Query(None),
+    bearer_token: Optional[str] = Depends(oauth2_scheme),
+    db: Session = Depends(get_db)
+) -> User:
+    if bearer_token:
+        return get_current_user(token=bearer_token, db=db)
+
+    payload = decode_access_token(access_token) if access_token else None
+    expected_scope = f"powerbi:dataset:{dataset_id}"
+    if not payload or payload.get("scope") != expected_scope:
+        raise HTTPException(
+            status_code=401,
+            detail="A valid dataset feed token is required.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    user_id = payload.get("user_id")
+    user = db.query(User).filter(User.id == user_id).first() if user_id else None
+    if not user:
+        raise HTTPException(status_code=401, detail="Dataset feed token is no longer valid.")
+    return user
+
+def create_dataset_feed_url(request: Request, dataset_id: int, user: User) -> str:
+    token = create_access_token(
+        data={
+            "sub": user.username,
+            "user_id": user.id,
+            "scope": f"powerbi:dataset:{dataset_id}",
+        },
+        expires_delta=timedelta(days=30),
+    )
+    endpoint = request.url_for("get_dataset_powerbi_feed", dataset_id=dataset_id)
+    return f"{endpoint}?{urlencode({'access_token': token})}"
+
 @router.get("/feed/datasets/{dataset_id}")
 def get_dataset_powerbi_feed(
     dataset_id: int,
     limit: Optional[int] = Query(None, description="Max rows to return for Power BI"),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(get_dataset_feed_user),
     db: Session = Depends(get_db)
 ):
     """
@@ -178,6 +216,7 @@ def get_predictions_powerbi_feed(
 @router.get("/pbids/{dataset_id}")
 def download_powerbi_pbids(
     dataset_id: int,
+    request: Request,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
@@ -189,7 +228,7 @@ def download_powerbi_pbids(
     if not dataset:
         raise HTTPException(status_code=404, detail="Dataset not found.")
 
-    api_url = f"http://127.0.0.1:8000/api/powerbi/feed/datasets/{dataset.id}"
+    api_url = create_dataset_feed_url(request, dataset.id, current_user)
 
     pbids_content = {
         "version": "0.1",
@@ -223,6 +262,7 @@ def download_powerbi_pbids(
 @router.get("/m-query/{dataset_id}")
 def get_powerquery_m_code(
     dataset_id: int,
+    request: Request,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
@@ -233,7 +273,7 @@ def get_powerquery_m_code(
     if not dataset:
         raise HTTPException(status_code=404, detail="Dataset not found.")
 
-    api_url = f"http://127.0.0.1:8000/api/powerbi/feed/datasets/{dataset.id}"
+    api_url = create_dataset_feed_url(request, dataset.id, current_user)
     
     m_code = f"""// Power Query M script for XAI Analytics Platform
 // Paste this code into Power BI Desktop -> Advanced Editor

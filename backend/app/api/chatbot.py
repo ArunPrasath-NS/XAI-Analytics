@@ -218,7 +218,7 @@ def handle_chat_query(
             "You can seamlessly connect this platform with **Power BI Desktop** and **Power BI Service**:\n\n"
             "1. **Live Web Connector (Automated Refresh)**:\n"
             "   - In Power BI Desktop: Click `Get Data -> From Web`\n"
-            "   - Paste your dataset feed URL: `http://127.0.0.1:8000/api/powerbi/feed/datasets/17`\n"
+            "   - In **Power BI Studio**, generate the dataset feed URL or download the `.pbids` file. The generated feed URL includes a dataset-scoped token that expires after 30 days.\n"
             "   - Click OK to load live records directly into Power Query.\n\n"
             "2. **1-Click PBIDS File**:\n"
             "   - Go to the **Power BI Integration** module (`/powerbi`) and click **'Download .pbids'** to auto-launch Power BI Desktop.\n\n"
