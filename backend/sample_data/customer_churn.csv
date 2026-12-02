@@ -1,0 +1,51 @@
+CustomerID,Age,TenureMonths,MonthlyCharges,TotalCharges,ContractType,InternetService,TechSupport,ComplaintsCount,PaperlessBilling,PaymentMethod,Churn
+1001,42,2,89.50,179.00,Month-to-month,Fiber optic,No,4,Yes,Electronic check,Yes
+1002,31,34,55.20,1876.80,One year,DSL,Yes,0,No,Mailed check,No
+1003,58,62,105.70,6553.40,Two year,Fiber optic,Yes,1,Yes,Bank transfer,No
+1004,24,5,70.15,350.75,Month-to-month,Fiber optic,No,3,Yes,Electronic check,Yes
+1005,68,12,45.30,543.60,Month-to-month,DSL,No,2,Yes,Credit card,No
+1006,36,48,99.90,4795.20,One year,Fiber optic,Yes,0,Yes,Bank transfer,No
+1007,29,1,75.40,75.40,Month-to-month,Fiber optic,No,5,Yes,Electronic check,Yes
+1008,52,70,112.50,7875.00,Two year,Fiber optic,Yes,0,Yes,Credit card,No
+1009,47,15,60.25,903.75,Month-to-month,DSL,No,1,No,Mailed check,No
+1010,22,3,80.10,240.30,Month-to-month,Fiber optic,No,4,Yes,Electronic check,Yes
+1011,60,54,85.60,4622.40,Two year,DSL,Yes,0,No,Bank transfer,No
+1012,38,8,92.40,739.20,Month-to-month,Fiber optic,No,3,Yes,Electronic check,Yes
+1013,44,24,65.80,1579.20,One year,DSL,Yes,1,Yes,Credit card,No
+1014,33,6,74.90,449.40,Month-to-month,Fiber optic,No,2,Yes,Electronic check,Yes
+1015,55,60,108.20,6492.00,Two year,Fiber optic,Yes,0,Yes,Bank transfer,No
+1016,28,4,88.10,352.40,Month-to-month,Fiber optic,No,4,Yes,Electronic check,Yes
+1017,63,40,50.15,2006.00,One year,DSL,Yes,1,No,Mailed check,No
+1018,49,18,78.30,1409.40,Month-to-month,Fiber optic,No,2,Yes,Electronic check,No
+1019,26,7,84.50,591.50,Month-to-month,Fiber optic,No,3,Yes,Electronic check,Yes
+1020,71,65,115.00,7475.00,Two year,Fiber optic,Yes,0,Yes,Credit card,No
+1021,35,30,68.40,2052.00,One year,DSL,Yes,0,No,Bank transfer,No
+1022,41,10,95.60,956.00,Month-to-month,Fiber optic,No,4,Yes,Electronic check,Yes
+1023,53,50,102.80,5140.00,Two year,Fiber optic,Yes,1,Yes,Credit card,No
+1024,30,9,71.20,640.80,Month-to-month,DSL,No,2,Yes,Mailed check,No
+1025,66,72,118.40,8524.80,Two year,Fiber optic,Yes,0,Yes,Bank transfer,No
+1026,25,3,82.30,246.90,Month-to-month,Fiber optic,No,5,Yes,Electronic check,Yes
+1027,39,36,58.90,2120.40,One year,DSL,Yes,1,No,Mailed check,No
+1028,48,22,91.70,2017.40,Month-to-month,Fiber optic,No,3,Yes,Electronic check,Yes
+1029,57,58,104.50,6061.00,Two year,Fiber optic,Yes,0,Yes,Credit card,No
+1030,23,2,76.80,153.60,Month-to-month,Fiber optic,No,4,Yes,Electronic check,Yes
+1031,61,45,62.10,2794.50,One year,DSL,Yes,1,No,Bank transfer,No
+1032,34,14,86.40,1209.60,Month-to-month,Fiber optic,No,2,Yes,Electronic check,No
+1033,45,28,70.50,1974.00,One year,DSL,Yes,0,Yes,Credit card,No
+1034,27,5,89.00,445.00,Month-to-month,Fiber optic,No,3,Yes,Electronic check,Yes
+1035,69,68,110.20,7493.60,Two year,Fiber optic,Yes,0,Yes,Bank transfer,No
+1036,32,16,64.30,1028.80,Month-to-month,DSL,No,1,No,Mailed check,No
+1037,50,42,98.60,4141.20,One year,Fiber optic,Yes,1,Yes,Credit card,No
+1038,21,1,73.50,73.50,Month-to-month,Fiber optic,No,5,Yes,Electronic check,Yes
+1039,59,63,107.40,6766.20,Two year,Fiber optic,Yes,0,Yes,Bank transfer,No
+1040,37,11,85.20,937.20,Month-to-month,Fiber optic,No,3,Yes,Electronic check,Yes
+1041,43,32,59.40,1900.80,One year,DSL,Yes,0,No,Mailed check,No
+1042,29,6,90.80,544.80,Month-to-month,Fiber optic,No,4,Yes,Electronic check,Yes
+1043,65,55,103.90,5714.50,Two year,Fiber optic,Yes,0,Yes,Credit card,No
+1044,30,20,66.70,1334.00,Month-to-month,DSL,No,2,Yes,Bank transfer,No
+1045,54,48,97.10,4660.80,One year,Fiber optic,Yes,1,Yes,Credit card,No
+1046,26,4,83.90,335.60,Month-to-month,Fiber optic,No,3,Yes,Electronic check,Yes
+1047,62,61,109.80,6697.80,Two year,Fiber optic,Yes,0,Yes,Bank transfer,No
+1048,40,15,72.40,1086.00,Month-to-month,DSL,No,2,No,Mailed check,No
+1049,46,26,94.20,2449.20,One year,Fiber optic,Yes,1,Yes,Electronic check,No
+1050,25,2,87.60,175.20,Month-to-month,Fiber optic,No,5,Yes,Electronic check,Yes

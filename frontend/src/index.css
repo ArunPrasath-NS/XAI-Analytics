@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pure Clean White Theme (Default) */
+:root, html.theme-white, html.light {
+  --bg-main: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-header: rgba(255, 255, 255, 0.96);
+  --border-subtle: #e2e8f0;
+  --border-focus: #3b82f6;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+}
+
+/* Dark Themes */
+html.theme-midnight, html.dark:not(.theme-white) {
+  --bg-main: #0b0f19;
+  --bg-card: #111c30;
+  --bg-card-hover: #16243d;
+  --bg-sidebar: #0e1726;
+  --bg-header: rgba(14, 23, 38, 0.85);
+  --border-subtle: #1e2e4a;
+  --border-focus: #3b82f6;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+}
+
+html.theme-obsidian {
+  --bg-main: #09090b;
+  --bg-card: #141418;
+  --bg-card-hover: #1c1c22;
+  --bg-sidebar: #0f0f13;
+  --bg-header: rgba(15, 15, 19, 0.85);
+  --border-subtle: #27272f;
+  --border-focus: #a855f7;
+  --text-main: #fafafa;
+  --text-muted: #a1a1aa;
+  --accent: #a855f7;
+}
+
+html.theme-sapphire {
+  --bg-main: #061124;
+  --bg-card: #0c1d3b;
+  --bg-card-hover: #11264c;
+  --bg-sidebar: #081730;
+  --bg-header: rgba(8, 23, 48, 0.85);
+  --border-subtle: #1a365d;
+  --border-focus: #0284c7;
+  --text-main: #f0f9ff;
+  --text-muted: #7dd3fc;
+  --accent: #0ea5e9;
+}
+
+html.theme-amethyst {
+  --bg-main: #0f0a1c;
+  --bg-card: #1a132e;
+  --bg-card-hover: #231a3d;
+  --bg-sidebar: #130d24;
+  --bg-header: rgba(19, 13, 36, 0.88);
+  --border-subtle: #2d1f4e;
+  --border-focus: #c084fc;
+  --text-main: #faf5ff;
+  --text-muted: #d8b4fe;
+  --accent: #c084fc;
+}
+
+html.theme-emerald {
+  --bg-main: #05140e;
+  --bg-card: #0a2418;
+  --bg-card-hover: #0f3322;
+  --bg-sidebar: #071c13;
+  --bg-header: rgba(7, 28, 19, 0.85);
+  --border-subtle: #134e35;
+  --border-focus: #10b981;
+  --text-main: #ecfdf5;
+  --text-muted: #6ee7b7;
+  --accent: #10b981;
+}
+
+html.theme-espresso {
+  --bg-main: #140f0c;
+  --bg-card: #221915;
+  --bg-card-hover: #2e221d;
+  --bg-sidebar: #1a1310;
+  --bg-header: rgba(26, 19, 16, 0.88);
+  --border-subtle: #3d2c25;
+  --border-focus: #fb923c;
+  --text-main: #fff7ed;
+  --text-muted: #fdba74;
+  --accent: #f97316;
+}
+
+html.theme-cool-slate {
+  --bg-main: #e8edf3;
+  --bg-card: #f4f7fb;
+  --bg-card-hover: #e2e8f0;
+  --bg-sidebar: #dbe4ee;
+  --bg-header: rgba(219, 228, 238, 0.92);
+  --border-subtle: #cbd5e1;
+  --border-focus: #2563eb;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent: #2563eb;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-main) !important;
+    color: var(--text-main);
+    @apply antialiased selection:bg-blue-500 selection:text-white min-h-screen;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Ensure clean card, container, and border appearance */
+.bg-white {
+  background-color: var(--bg-card) !important;
+}
+
+.bg-slate-50 {
+  background-color: var(--bg-card-hover) !important;
+}
+
+.dark .dark\:bg-slate-900 {
+  background-color: var(--bg-card) !important;
+}
+
+.dark .dark\:bg-slate-950 {
+  background-color: var(--bg-main) !important;
+}
+
+.dark .dark\:bg-slate-800 {
+  background-color: var(--bg-card-hover) !important;
+}
+
+.border-slate-200, .dark .dark\:border-slate-800 {
+  border-color: var(--border-subtle) !important;
+}
+
+/* Custom slick scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
