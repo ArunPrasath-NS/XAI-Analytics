@@ -1,5 +1,5 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Navbar from './Navbar';
 import ChatbotWidget from '../components/ChatbotWidget';
@@ -7,7 +7,12 @@ import { useApp } from '../context/AppContext';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 
 export default function Layout() {
-  const { notification } = useApp();
+  const { notification, token } = useApp();
+  const location = useLocation();
+
+  if (!token && !['/login', '/register'].includes(location.pathname)) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
 
   return (
     <div 
