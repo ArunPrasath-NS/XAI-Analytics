@@ -6,7 +6,6 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 XAI Analytics Platform is a full-stack data science application that takes a raw CSV or Excel dataset through profiling, preprocessing, exploratory analysis, automated machine learning, model explanation, prediction, reporting, and prescriptive decision support.
 
@@ -151,7 +150,3 @@ frontend/
 docs/screenshots/
 test_workflow.py
 ```
-
-## License
-
-This project is available for educational use.
