@@ -8,10 +8,6 @@ services:
     healthCheckPath: /
     envVars:
       - key: DATABASE_URL
-        value: sqlite:////var/data/xai_platform.db
+        value: sqlite:///./xai_platform.db
       - key: SECRET_KEY
         generateValue: true
-    disk:
-      name: xai-data
-      mountPath: /var/data
-      sizeGB: 1
