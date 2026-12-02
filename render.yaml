@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: xai-analytics-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////var/data/xai_platform.db
+      - key: SECRET_KEY
+        generateValue: true
+    disk:
+      name: xai-data
+      mountPath: /var/data
+      sizeGB: 1
