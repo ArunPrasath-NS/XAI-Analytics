@@ -152,10 +152,6 @@ docs/screenshots/
 test_workflow.py
 ```
 
-## Resume Summary
-
-> Designed and developed a full-stack Explainable AI analytics platform using React, FastAPI, SQLAlchemy, Scikit-learn, XGBoost, SHAP, and LIME. Implemented dataset profiling and preprocessing, EDA, AutoML model comparison, model interpretation, real-time predictions, prescriptive recommendations, PDF/Excel reporting, JWT authentication, and Power BI integration.
-
 ## License
 
-This project is available for educational and portfolio use.
+This project is available for educational use.
