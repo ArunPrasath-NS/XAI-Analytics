@@ -14,6 +14,12 @@ XAI Analytics Platform is a full-stack data science application that takes a raw
   <img src="docs/screenshots/dashboard.png" alt="XAI Analytics Platform dashboard" width="100%">
 </p>
 
+## Live Deployment
+
+- **Frontend:** https://xai-analytics-platform.vercel.app
+- **Backend API:** https://xai-analytics-api.onrender.com
+- **API Documentation:** https://xai-analytics-api.onrender.com/docs
+
 ## Highlights
 
 - **Dataset management**: CSV/Excel upload, schema detection, previews, benchmark datasets, and isolated user workspaces.
